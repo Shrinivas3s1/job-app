@@ -1,0 +1,76 @@
+* { box-sizing: border-box }
+:root {
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+  color: #182c2a;
+  background: #f6f8f7;
+  --green: #096c58;
+  --line: #dce4e0;
+  --muted: #536761;
+}
+body, h1, h2, p { margin: 0 }
+button, input, textarea { font: inherit; color: inherit }
+button, .brand, .row, .actions, .tools, .search, .skills { display: flex; align-items: center }
+button, .brand { font-weight: 600; gap: 9px }
+button {
+  background: var(--green);
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 11px 18px;
+  font-size: 14px;
+  cursor: pointer;
+  justify-content: center;
+}
+button:hover { background: #065343 }
+button:disabled { opacity: .55; cursor: wait }
+button.plain, button.icon { background: transparent; color: var(--muted); padding: 9px }
+button.plain:hover, button.icon:hover { background: #eef5f1; color: var(--green) }
+button.remove:hover, button.danger { color: #ad3434; background: #ffefee }
+:focus-visible { outline: 3px solid #68beac; outline-offset: 2px }
+.wrap { max-width: 860px; margin: auto; padding: 0 24px }
+main.wrap { padding-block: 48px 80px }
+header { background: white; border-bottom: 1px solid var(--line) }
+header .row { height: 74px }
+.brand { font-size: 21px; letter-spacing: -.8px }
+.brand span { background: var(--green); color: white; display: grid; place-items: center; border-radius: 10px; width: 36px; height: 36px }
+.row { justify-content: space-between; gap: 10px }
+h1 { font-size: clamp(25px, 5vw, 34px); letter-spacing: -1.2px; line-height: 1.2 }
+h2 { font-size: 20px; letter-spacing: -.5px; font-weight: 650; overflow-wrap: anywhere }
+.search { margin: 24px 0; position: relative; color: var(--muted) }
+.search svg { position: absolute; left: 17px }
+.search input { padding: 13px 14px 13px 46px; margin: 0; color: #182c2a }
+article, section, dialog, .login form {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 24px;
+}
+article { margin-top: 14px }
+article .row { margin: -5px -8px 0 0 }
+article p { margin: 13px 0 18px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px }
+small, p { color: var(--muted) }
+.skills { gap: 7px; flex-wrap: wrap }
+.skills span { background: #edf6f2; color: #235f51; font-size: 13px; border-radius: 6px; padding: 4px 10px; overflow-wrap: anywhere }
+section { text-align: center; padding-block: 56px }
+section h2 { margin: 12px 0 4px }
+section button.plain { margin: 16px auto 0; color: var(--green); border: 1px solid var(--line); padding-inline: 15px }
+dialog { color: inherit; width: min(500px, 94vw); padding: 28px; overflow-wrap: anywhere }
+dialog::backdrop { background: #14292366 }
+label { display: block; margin-top: 18px; font-size: 14px; font-weight: 600 }
+input, textarea { width: 100%; padding: 10px 12px; margin-top: 6px; background: white; border: 1px solid #cddad4; border-radius: 9px; font-size: 16px; font-weight: 400 }
+textarea { resize: vertical }
+.actions { gap: 12px; justify-content: flex-end; margin-top: 28px }
+[role=alert]:not(:empty) { color: #a62c2c; margin-top: 14px; font-size: 14px }
+.login { min-height: 100dvh; display: grid; place-items: center; padding: 16px }
+.login form { width: min(405px, 100%); padding: 34px; box-shadow: 0 12px 44px #193c2f09 }
+.login h1 { margin: 36px 0 6px; font-size: 30px }
+.login label:first-of-type { margin-top: 28px }
+.login button { width: 100%; margin-top: 26px }
+@media (max-width: 540px) {
+  .wrap { padding-inline: 16px }
+  main.wrap { padding-top: 28px }
+  article, dialog, .login form { padding: 18px }
+  h2 { font-size: 18px }
+  button { padding-inline: 12px }
+  .search input { font-size: 14px }
+}
